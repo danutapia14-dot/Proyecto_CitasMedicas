@@ -26,7 +26,8 @@ jobs:
       - name: 4. Ejecutar pruebas unitarias (Jest + Supertest)
         env:
           PORT: 3000
-          JWT_SECRET: clave_secreta_ci_pruebas
+          JWT_SECRET: clave_secreta_para_citas_medicas
+          JWT_EXPIRES_IN: 30m
         run: npm test
 
         

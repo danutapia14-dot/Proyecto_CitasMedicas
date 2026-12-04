@@ -1,4 +1,4 @@
-name: CI - Pruebas Unitarias API Citas Médicas
+name: CI/CD - Pruebas y Despliegue API Citas Médicas
 
 on:
   push:
@@ -30,4 +30,14 @@ jobs:
           JWT_EXPIRES_IN: 30m
         run: npm test
 
-        
+  despliegue:
+    name: Despliegue Automático en Render
+    needs: pruebas-unitarias
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Disparar Deploy Hook en Render
+        run: |
+          curl -f -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
+          echo "Despliegue en Render iniciado correctamente."
